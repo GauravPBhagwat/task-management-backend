@@ -6,17 +6,24 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+
 import org.springframework.stereotype.Component;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
-/**
- * @author Ayushman.Srivastava
- *
- */
+
 @Entity
 @Component
 public class Task {
+	@ManyToOne
+	@JoinColumn(name = "sprint_id")
+	private Sprint sprint;
 
+
+	@ManyToOne
+	@JoinColumn(name = "board_id")
+	private Board board;
   @Id
   @GeneratedValue(strategy = GenerationType.AUTO)
   private long id;
@@ -40,6 +47,8 @@ public class Task {
   
   @Column(length = 65450, columnDefinition = "text")
   private String description;
+  
+  
   
   public long getId() {
     return id;
@@ -128,4 +137,13 @@ public class Task {
   public void setDescription(String description) {
     this.description = description;
   }
+  
+  public Sprint getSprint() {
+	    return sprint;
+	}
+
+	public void setSprint(Sprint sprint) {
+	    this.sprint = sprint;
+	}
+
 }

@@ -72,19 +72,33 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
             .cors()
             .and()
             .csrf().disable()
+            .exceptionHandling()
+                .authenticationEntryPoint(unauthorizedHandler)
+            .and()
+            .sessionManagement()
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            .and()
             .authorizeRequests()
                 .antMatchers(
+                    "/api/auth/**",
                     "/auth/**",
                     "/signin",
                     "/signup"
                 ).permitAll()
-                .anyRequest().authenticated()
-            .and()
-            .exceptionHandling()
-            .and()
-            .sessionManagement()
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+                .antMatchers(
+                    "/api/sprints/**",
+                    "/api/boards/**",
+                    "/api/workflows/**",
+                    "/api/attachments/**"
+                ).authenticated()
+                .anyRequest().authenticated();
+
+        http.addFilterBefore(
+            authenticationJwtTokenFilter(),
+            UsernamePasswordAuthenticationFilter.class
+        );
     }
+
 
 
     

@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.ios.backend.dto.WorkDTO;
+import com.ios.backend.entities.Sprint;
 import com.ios.backend.entities.Task;
 import com.ios.backend.entities.TaskRecord;
 import com.ios.backend.repositories.TaskRecordRepository;
@@ -19,6 +20,12 @@ public class TaskService {
   private TaskRespository taskRepository;
   @Autowired
   private TaskRecordRepository taskRecordRepository;
+  public Task assignSprint(Long taskId, Sprint sprint) {
+	    Task task = taskRepository.findById(taskId)
+	            .orElseThrow(() -> new RuntimeException("Task not found"));
+	    task.setSprint(sprint);
+	    return taskRepository.save(task);
+	}
 
   public void createTask(Task task, long[] trainees) {
     Task savedTask = taskRepository.save(task);
